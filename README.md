@@ -8,6 +8,7 @@
 [![Maintenance](https://img.shields.io/badge/maintained%3f-yes-green.svg?style=for-the-badge)](https://github.com/hemiipatu/StremioWebOpenVLC/graphs/commit-activity)
 ![GitHub contributors](https://img.shields.io/github/contributors/hemiipatu/StremioWebOpenVLC?style=for-the-badge)
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/hemiipatu/StremioWebOpenVLC?style=for-the-badge)
+[![CI](https://img.shields.io/github/actions/workflow/status/hemiipatu/StremioWebOpenVLC/ci.yml?branch=master&label=ci&style=for-the-badge)](https://github.com/hemiipatu/StremioWebOpenVLC/actions/workflows/ci.yml)
 
 ## 📋 Overview
 
@@ -121,7 +122,7 @@ StremioWebOpenVLC/
 - Removes the wrapper script from standard VLC directories
 - Removes this tool's browser policy value
 
-## 🔧 Configuration
+## ⚙️ Configuration
 
 ### Supported Stremio Domains
 
@@ -214,9 +215,11 @@ Chrome and Edge receive an `AutoLaunchProtocolsFromOrigins` policy containing th
 - **Browser origins:** The configured browser policy allows listed Stremio origins to auto-launch the `vlc` protocol. Add only origins you trust.
 - **URL handling:** The wrapper removes the `vlc://` prefix and repairs a couple of URL schemes; it does not validate or sanitize URLs.
 
-## ✅ Continuous Integration
+### Automated Checks
 
-The [PowerShell CI workflow](./.github/workflows/ci.yml) runs on pushes, pull requests, and manual dispatches using a Windows runner. It checks PowerShell syntax and runs PSScriptAnalyzer for error-severity findings. It does not run the installer or uninstaller or test VLC integration.
+- CI ([`ci.yml`](./.github/workflows/ci.yml)) runs on pushes, pull requests, and manual dispatches using a Windows runner. It checks PowerShell syntax and runs PSScriptAnalyzer for error-severity findings. It does not run the installer or uninstaller or test VLC integration.
+- CodeQL ([`codeql.yml`](./.github/workflows/codeql.yml)) scans the GitHub Actions workflows on pushes, pull requests, and weekly. CodeQL does not support PowerShell, so the scripts are covered by CI only. Alerts appear in the repository's Security tab; code scanning must be enabled for the repository, and CodeQL default setup disabled when using this advanced workflow.
+- Dependabot ([`dependabot.yml`](./.github/dependabot.yml)) keeps the GitHub Actions up to date weekly.
 
 ## 📚 File Reference
 
@@ -225,6 +228,8 @@ The [PowerShell CI workflow](./.github/workflows/ci.yml) runs on pushes, pull re
 | [`.github/ISSUE_TEMPLATE/config.yml`](./.github/ISSUE_TEMPLATE/config.yml) | Disables blank issues in the GitHub issue chooser. |
 | [`.github/ISSUE_TEMPLATE/issue.yml`](./.github/ISSUE_TEMPLATE/issue.yml) | Reusable form for reporting issues and suggesting improvements. |
 | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) | GitHub Actions workflow for PowerShell syntax and static analysis. |
+| [`.github/workflows/codeql.yml`](./.github/workflows/codeql.yml) | CodeQL security analysis of the GitHub Actions workflows. |
+| [`.github/dependabot.yml`](./.github/dependabot.yml) | Weekly GitHub Actions updates. |
 | [`install.ps1`](./install.ps1) | Registers the protocol, deploys the wrapper, and configures Chrome and Edge policies. |
 | [`uninstall.ps1`](./uninstall.ps1) | Removes the protocol registration, policy values, and wrappers in standard VLC directories. |
 | [`vlc-wrapper.ps1`](./vlc-wrapper.ps1) | Cleans the incoming protocol URL and launches VLC. |
