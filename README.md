@@ -215,6 +215,8 @@ Chrome and Edge receive an `AutoLaunchProtocolsFromOrigins` policy containing th
 - **Browser origins:** The configured browser policy allows listed Stremio origins to auto-launch the `vlc` protocol. Add only origins you trust.
 - **URL handling:** The wrapper removes the `vlc://` prefix and repairs a couple of URL schemes; it does not validate or sanitize URLs.
 
+To report a vulnerability privately, see the [Security Policy](SECURITY.md).
+
 ### Automated Checks
 
 - CI ([`ci.yml`](./.github/workflows/ci.yml)) runs on pushes, pull requests, and manual dispatches using a Windows runner. It checks PowerShell syntax and runs PSScriptAnalyzer for error-severity findings. It does not run the installer or uninstaller or test VLC integration.
@@ -235,6 +237,10 @@ Chrome and Edge receive an `AutoLaunchProtocolsFromOrigins` policy containing th
 | [`vlc-wrapper.ps1`](./vlc-wrapper.ps1) | Cleans the incoming protocol URL and launches VLC. |
 | [`browser-policies.reg`](./browser-policies.reg) | Optional registry file for manual protocol and browser policy setup. |
 | [`docs/INSTALLATION_GUIDE.md`](./docs/INSTALLATION_GUIDE.md) | Detailed installation, verification, configuration, and troubleshooting guide. |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Commit message conventions and checks to run. |
+| [`SECURITY.md`](./SECURITY.md) | How to report a vulnerability privately. |
+| [`.editorconfig`](./.editorconfig) | Line endings, indentation and encoding for editors. |
+| [`.gitignore`](./.gitignore) | Files Git does not track. |
 | [`LICENSE`](./LICENSE) | GNU General Public License, version 3. |
 | [`README.md`](./README.md) | Project overview and quick reference. |
 
@@ -268,4 +274,4 @@ To reuse the issue form in another repository, copy [`.github/ISSUE_TEMPLATE/iss
 
 ---
 
-**Last Updated:** November 2026
+**Last Updated:** December 2026

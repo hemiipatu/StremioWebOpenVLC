@@ -4,15 +4,15 @@ A step-by-step guide to install, verify, and troubleshoot the Stremio VLC protoc
 
 ## 📋 Table of Contents
 
-1. [Requirements](#requirements)
-2. [Automated Installation](#automated-installation)
-3. [Manual Installation (Registry File)](#manual-installation-registry-file)
-4. [Verification Steps](#verification-steps)
-5. [Advanced Configuration](#advanced-configuration)
-6. [Troubleshooting](#troubleshooting)
-7. [Uninstallation](#uninstallation)
-8. [Security Notes](#security-notes)
-9. [Support and Related Resources](#support-and-related-resources)
+1. [Requirements](#️-requirements)
+2. [Automated Installation](#-automated-installation)
+3. [Manual Installation (Registry File)](#️-manual-installation-registry-file)
+4. [Verification Steps](#-verification-steps)
+5. [Advanced Configuration](#️-advanced-configuration)
+6. [Troubleshooting](#-troubleshooting)
+7. [Uninstallation](#️-uninstallation)
+8. [Security Notes](#-security-notes)
+9. [Support and Related Resources](#-support-and-related-resources)
 
 ---
 
@@ -111,7 +111,7 @@ The result should be `True`. If it is `False`, restart PowerShell as Administrat
 ```
 
 **If you see errors:**
-- See [Troubleshooting](#troubleshooting) section below
+- See [Troubleshooting](#-troubleshooting) section below
 
 #### Step 5: Reload Browser Policies
 
@@ -361,7 +361,7 @@ Get-ChildItem -Path "C:\" -Recurse -Filter "vlc.exe" -ErrorAction SilentlyContin
 4. Save and run `install.ps1` again
 
 **Option C - Manual Installation:**
-Follow [Manual Installation](#manual-installation-registry-file), updating both the registry file's wrapper path and the copied wrapper's `$vlcPath`.
+Follow [Manual Installation](#️-manual-installation-registry-file), updating both the registry file's wrapper path and the copied wrapper's `$vlcPath`.
 
 ---
 
@@ -571,4 +571,4 @@ If you encounter issues not covered here:
 
 ---
 
-**Last Updated:** November 2026
+**Last Updated:** December 2026
