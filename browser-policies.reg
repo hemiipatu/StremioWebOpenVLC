@@ -1,6 +1,6 @@
 Windows Registry Editor Version 5.00
 
-; Define the vlc:// protocol scheme and point it to vlc-wrapper.ps1 via MSHTA
+; Define the vlc:// protocol scheme and run vlc-wrapper.ps1 through a headless console (same command as install.ps1)
 [HKEY_CLASSES_ROOT\VLC]
 @="URL:VLC Protocol"
 "URL Protocol"=""
@@ -10,7 +10,7 @@ Windows Registry Editor Version 5.00
 [HKEY_CLASSES_ROOT\VLC\shell\open]
 
 [HKEY_CLASSES_ROOT\VLC\shell\open\command]
-@="mshta.exe vbscript:Execute(\"CreateObject(\"\"WScript.Shell\"\").Run \"\"powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"\"\"\"C:\\Program Files\\VideoLAN\\VLC\\vlc-wrapper.ps1\"\"\"\" \"\"\"\"%1\"\"\"\"\"\", 0, False:close\")"
+@="conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\Program Files\\VideoLAN\\VLC\\vlc-wrapper.ps1\" \"%1\""
 
 ; Apply policy for Google Chrome
 [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome]

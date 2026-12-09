@@ -152,7 +152,7 @@ Importing `browser-policies.reg` replaces the existing `AutoLaunchProtocolsFromO
 1. Open `browser-policies.reg` with Notepad
 2. Check the VLC path on this line:
    ```
-   @="mshta.exe vbscript:Execute(\"CreateObject...C:\\Program Files\\VideoLAN\\VLC\\vlc-wrapper.ps1
+   @="conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\Program Files\\VideoLAN\\VLC\\vlc-wrapper.ps1\" \"%1\""
    ```
 3. If your VLC is in a different location, update the wrapper path, retaining the doubled backslashes used in the registry file.
 
@@ -218,7 +218,7 @@ After installation, verify everything is working correctly.
      - (Default) = `URL:VLC Protocol`
      - URL Protocol = `(empty string)`
    - **VLC\shell\open\command**
-     - (Default) starts with `conhost.exe --headless powershell.exe` after automated installation, or `mshta.exe vbscript:Execute...` after importing the supplied registry file
+     - (Default) = `conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Program Files\VideoLAN\VLC\vlc-wrapper.ps1" "%1"` (with your VLC folder in the path). Both installation methods register this same command.
 
 ### Check 2: Wrapper Script Location
 
@@ -486,6 +486,24 @@ Follow [Manual Installation](#️-manual-installation-registry-file), updating b
    ```powershell
    .\install.ps1
    ```
+
+---
+
+### Issue 8: Antivirus blocks the protocol handler
+
+**Cause:** Older versions of `browser-policies.reg` launched the wrapper through `mshta.exe vbscript:Execute(...)` and a hidden PowerShell window. Microsoft Defender detects that pattern as `Trojan:Win32/ClickFix` and blocks it, so VLC links stop working.
+
+**Solutions:**
+
+1. **Check the registered command:**
+   ```powershell
+   reg query "HKCR\VLC\shell\open\command" /ve
+   ```
+   If the value starts with `mshta.exe`, the old handler is still installed.
+
+2. **Replace the handler:** run `.\install.ps1` as Administrator, or import the current `browser-policies.reg`. Both register the `conhost.exe --headless` command shown in [Check 1](#check-1-registry-entries).
+
+3. **Review the Defender alerts:** in **Windows Security → Virus & threat protection → Protection history**, confirm the blocked items were the old `mshta.exe` handler before you dismiss them.
 
 ---
 
