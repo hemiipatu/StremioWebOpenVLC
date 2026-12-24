@@ -8,11 +8,12 @@ A step-by-step guide to install, verify, and troubleshoot the Stremio VLC protoc
 2. [Automated Installation](#-automated-installation)
 3. [Manual Installation (Registry File)](#️-manual-installation-registry-file)
 4. [Verification Steps](#-verification-steps)
-5. [Advanced Configuration](#️-advanced-configuration)
-6. [Troubleshooting](#-troubleshooting)
-7. [Uninstallation](#️-uninstallation)
-8. [Security Notes](#-security-notes)
-9. [Support and Related Resources](#-support-and-related-resources)
+5. [Updating](#-updating)
+6. [Advanced Configuration](#️-advanced-configuration)
+7. [Troubleshooting](#-troubleshooting)
+8. [Uninstallation](#️-uninstallation)
+9. [Security Notes](#-security-notes)
+10. [Support and Related Resources](#-support-and-related-resources)
 
 ---
 
@@ -253,6 +254,19 @@ After installation, verify everything is working correctly.
 2. Go to any content with a playback option
 3. Click **Play** or the streaming link
 4. **Expected:** VLC opens automatically without prompting
+
+---
+
+## 🔄 Updating
+
+1. Download the new version, or run `git pull` in your copy of the repository
+2. Open PowerShell as Administrator in that folder and run:
+   ```powershell
+   .\install.ps1
+   ```
+3. Reload the browser policies, as in [Step 5](#step-5-reload-browser-policies) of the automated installation
+
+There is no need to uninstall first. Domains you added to the browser policies are kept, but changes to the installed `vlc-wrapper.ps1` are overwritten, so back them up first.
 
 ---
 
