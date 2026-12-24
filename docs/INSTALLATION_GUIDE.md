@@ -30,7 +30,7 @@ A step-by-step guide to install, verify, and troubleshoot the Stremio VLC protoc
 ### What Gets Installed
 
 This installation will:
-- ✅ Add `vlc://` as a recognized Windows protocol
+- ✅ Add `vlc://` as a recognised Windows protocol
 - ✅ Deploy a wrapper script to your VLC installation folder
 - ✅ Configure browser policies for Chrome and/or Edge
 - ✅ **NOT** modify VLC itself or browser data
@@ -115,7 +115,7 @@ The result should be `True`. If it is `False`, restart PowerShell as Administrat
 
 #### Step 5: Reload Browser Policies
 
-This ensures the browser recognizes the new protocol handler immediately.
+This ensures the browser recognises the new protocol handler immediately.
 
 **For Google Chrome:**
 1. Open Chrome
@@ -194,9 +194,7 @@ This must be done manually:
 
 2. Copy `vlc-wrapper.ps1` to that VLC folder
 
-3. Verify the wrapper path matches what you set in `browser-policies.reg`.
-
-4. Open the copied wrapper in a text editor. If VLC is not at `C:\Program Files\VideoLAN\VLC\vlc.exe`, update `$vlcPath` to the actual path to `vlc.exe` and save the file.
+3. Verify the wrapper path matches what you set in `browser-policies.reg`. The wrapper starts the `vlc.exe` in its own folder, so it needs no changes.
 
 ### Step 4: Reload Browser Policies
 
@@ -280,30 +278,18 @@ To allow additional domains to auto-launch VLC:
 
 ### Modifying the Wrapper Script
 
-Advanced users can customize URL processing in the deployed `vlc-wrapper.ps1` in the VLC installation folder:
+Advanced users can customise URL processing in the deployed `vlc-wrapper.ps1` in the VLC installation folder:
 
 ```powershell
-param([string]$rawUrl)
+$url = $rawUrl -replace '^vlc://', '' -replace '^(https?)//', '$1://'
 
-if ($rawUrl) {
-    # Custom URL processing here
-    $cleanUrl = $rawUrl -replace '^vlc://', ''
-    $cleanUrl = $cleanUrl -replace '^https//', 'https://'
-    $cleanUrl = $cleanUrl -replace '^http//', 'http://'
-    
-    # Your custom logic:
-    $cleanUrl = $cleanUrl -replace 'oldvalue', 'newvalue'
-    
-    $vlcPath = "C:\Program Files\VideoLAN\VLC\vlc.exe"
-    if (Test-Path $vlcPath) {
-        Start-Process -FilePath $vlcPath -ArgumentList "`"$cleanUrl`""
-    }
-}
+# Your custom logic:
+$url = $url -replace 'oldvalue', 'newvalue'
 ```
 
-In the example, replace `$vlcPath` with the actual path to `vlc.exe` if it differs.
+Keep the check that follows it, which refuses anything but web addresses.
 
-The automated installer generates its own wrapper instead of copying the repository's `vlc-wrapper.ps1`. Re-running `install.ps1` overwrites changes to the deployed wrapper; back up and reapply them after reinstalling.
+The installer copies the repository's `vlc-wrapper.ps1`, so re-running `install.ps1` overwrites changes to the deployed wrapper. Make them in the repository's copy instead, or back them up first.
 
 ---
 
@@ -361,7 +347,7 @@ Get-ChildItem -Path "C:\" -Recurse -Filter "vlc.exe" -ErrorAction SilentlyContin
 4. Save and run `install.ps1` again
 
 **Option C - Manual Installation:**
-Follow [Manual Installation](#️-manual-installation-registry-file), updating both the registry file's wrapper path and the copied wrapper's `$vlcPath`.
+Follow [Manual Installation](#️-manual-installation-registry-file), updating the registry file's wrapper path.
 
 ---
 
@@ -405,12 +391,10 @@ Follow [Manual Installation](#️-manual-installation-registry-file), updating b
 
 **Solutions:**
 
-1. **Check the wrapper script:**
+1. **Check the wrapper script** is in the same folder as `vlc.exe`:
    ```powershell
-   # Edit the wrapper:
-   Notepad "C:\Program Files\VideoLAN\VLC\vlc-wrapper.ps1"
+   Get-ChildItem "C:\Program Files\VideoLAN\VLC" -Filter "vlc*"
    ```
-   Verify the `$vlcPath` points to your actual VLC executable
 
 2. **Re-run installation as Administrator:**
    ```powershell
@@ -460,7 +444,7 @@ Follow [Manual Installation](#️-manual-installation-registry-file), updating b
 
 1. **Run PowerShell as Administrator** (see Issue 1)
 
-2. **Check folder permissions or security software:** If the folder is managed by your organization, contact your administrator rather than changing its ownership or permissions.
+2. **Check folder permissions or security software:** If the folder is managed by your organisation, contact your administrator rather than changing its ownership or permissions.
 
 3. **Use a custom VLC location:** If VLC is installed elsewhere, add its executable path to `install.ps1` as described in Issue 2, then run the installer as Administrator.
 
@@ -565,6 +549,7 @@ If you prefer to clean up manually:
 
 - **Administrator access:** Installation modifies Windows registry entries and writes the wrapper script to the VLC installation directory.
 - **Browser origins:** The browser policy allows the listed Stremio origins to launch the `vlc` protocol. Add only origins you trust.
+- **Web addresses only:** The wrapper refuses links that are not `http://` or `https://` addresses, so a website cannot pass options or local files to VLC.
 - **Review before running:** Read the installation scripts and registry file before applying them, especially if you obtained the repository from an untrusted source.
 
 ---

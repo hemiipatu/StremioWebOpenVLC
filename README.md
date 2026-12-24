@@ -84,7 +84,8 @@ VLC Media Player opens with the stream
 StremioWebOpenVLC/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml
+│       ├── ci.yml
+│       └── codeql.yml
 ├── browser-policies.reg
 ├── docs/
 │   └── INSTALLATION_GUIDE.md
@@ -108,19 +109,20 @@ StremioWebOpenVLC/
 - Receives the raw URL from the browser
 - Strips the `vlc://` protocol prefix
 - Repairs `http//` and `https//` URL formatting
-- Launches VLC with the cleaned URL
+- Refuses anything that is not an `http://` or `https://` address, such as VLC options or local files
+- Launches the VLC in its own folder with the cleaned URL
 
 ### `browser-policies.reg` - Registry File
 - Alternative installation method for registry entries
 - Can be imported directly using Registry Editor
 - Includes policies for Chrome and Edge
-- Requires manual wrapper deployment and a matching VLC path
+- Requires manual wrapper deployment and a matching wrapper path
+- Replaces an existing auto-launch policy, where `install.ps1` adds to it
 
 ### `uninstall.ps1` - Cleanup Script
 - Removes the `vlc://` protocol registry entries
-- Deletes browser auto-launch policies
+- Removes this tool's Stremio origins from the Chrome and Edge auto-launch policies and keeps other entries
 - Removes the wrapper script from standard VLC directories
-- Removes this tool's browser policy value
 
 ## ⚙️ Configuration
 
@@ -141,7 +143,7 @@ To add additional domains, edit the browser policy in:
 The installer checks the standard 64-bit and 32-bit Program Files locations. To use a custom VLC location:
 
 1. Edit the `$vlcPaths` list in `install.ps1` and add the full path to `vlc.exe`.
-2. Run `install.ps1` again as Administrator. The installer writes the resolved VLC path into the deployed wrapper.
+2. Run `install.ps1` again as Administrator. The installer puts the wrapper next to that `vlc.exe`, which is the one it starts.
 
 If VLC is installed outside the standard directories, `uninstall.ps1` will not find the deployed wrapper automatically; remove that copy from the custom VLC directory after uninstalling.
 
@@ -213,7 +215,7 @@ Chrome and Edge receive an `AutoLaunchProtocolsFromOrigins` policy containing th
 
 - **Administrator required:** Installation modifies system registry and writes to the VLC installation directory.
 - **Browser origins:** The configured browser policy allows listed Stremio origins to auto-launch the `vlc` protocol. Add only origins you trust.
-- **URL handling:** The wrapper removes the `vlc://` prefix and repairs a couple of URL schemes; it does not validate or sanitize URLs.
+- **URL handling:** Any website can offer a `vlc://` link, so the wrapper passes on only `http://` and `https://` addresses. VLC options, local files and addresses with spaces or quotation marks are refused. It does not check where an address leads.
 
 To report a vulnerability privately, see the [Security Policy](SECURITY.md).
 
@@ -259,7 +261,7 @@ To report issues or suggest improvements:
    - VLC version and installation path
    - Browser and version
    - Script used (`install.ps1`, `uninstall.ps1`, or `vlc-wrapper.ps1`)
-   - Error message or unexpected behavior
+   - Error message or unexpected behaviour
    - Steps to reproduce
 
 To reuse the issue form in another repository, copy [`.github/ISSUE_TEMPLATE/issue.yml`](./.github/ISSUE_TEMPLATE/issue.yml) to the same location there.
@@ -269,8 +271,8 @@ To reuse the issue form in another repository, copy [`.github/ISSUE_TEMPLATE/iss
 - [Stremio Official Website](https://www.stremio.com/)
 - [VLC Media Player](https://www.videolan.org/vlc/)
 - [Windows Protocol Handlers](https://learn.microsoft.com/en-us/windows/win32/lwef/-search-2x-wds-ph-install-registration)
-- [Chrome Auto-Launch Protocol Policy](https://chromedriver.chromium.org/security-considerations)
-- [Edge Policy Reference](https://docs.microsoft.com/en-us/deployedge/microsoft-edge-policies)
+- [Chrome Auto-Launch Protocol Policy](https://chromeenterprise.google/policies/#AutoLaunchProtocolsFromOrigins)
+- [Edge Policy Reference](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies)
 
 ---
 

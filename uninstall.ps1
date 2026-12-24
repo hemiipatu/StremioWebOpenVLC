@@ -40,7 +40,9 @@ foreach ($keyPath in $browserPolicyKeys) {
 
         if ($null -ne $existingPolicy -and $null -ne $existingPolicy.AutoLaunchProtocolsFromOrigins) {
             try {
-                $policyEntries = @($existingPolicy.AutoLaunchProtocolsFromOrigins | ConvertFrom-Json)
+                # Read first, wrap after: Windows PowerShell passes a JSON array on as one object
+                $existingEntries = $existingPolicy.AutoLaunchProtocolsFromOrigins | ConvertFrom-Json
+                $policyEntries = @($existingEntries)
             } catch {
                 Write-Error "Existing AutoLaunchProtocolsFromOrigins policy at $keyPath is invalid JSON. Cleanup of this policy was skipped."
                 continue
@@ -65,7 +67,8 @@ foreach ($keyPath in $browserPolicyKeys) {
             if ($cleanedEntries.Count -eq 0) {
                 Remove-ItemProperty -Path $keyPath -Name "AutoLaunchProtocolsFromOrigins" -ErrorAction SilentlyContinue
             } else {
-                $policyJson = $cleanedEntries | ConvertTo-Json -Compress -Depth 4
+                # -InputObject keeps a single entry as a JSON array, which the browsers require
+                $policyJson = ConvertTo-Json -InputObject @($cleanedEntries) -Compress -Depth 4
                 Set-ItemProperty -Path $keyPath -Name "AutoLaunchProtocolsFromOrigins" -Value $policyJson
             }
 
