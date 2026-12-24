@@ -28,30 +28,19 @@ if (-not $vlcExe) {
 
 Write-Host "    Found VLC at: $vlcExe" -ForegroundColor Green
 
-# Define installation target path for wrapper
+# The wrapper goes next to vlc.exe
 $installDir = Split-Path -Path $vlcExe -Parent
 $wrapperPath = Join-Path -Path $installDir -ChildPath "vlc-wrapper.ps1"
 
 Write-Host "[+] Deploying vlc-wrapper.ps1 to $wrapperPath..." -ForegroundColor Cyan
 
-# Create vlc-wrapper.ps1 content
-$wrapperContent = @"
-param([string]`$rawUrl)
-
-if (`$rawUrl) {
-    # Clean protocol scheme and repair malformed URL colons
-    `$cleanUrl = `$rawUrl -replace '^vlc://', ''
-    `$cleanUrl = `$cleanUrl -replace '^https//', 'https://'
-    `$cleanUrl = `$cleanUrl -replace '^http//', 'http://'
-
-    `$vlcPath = "$vlcExe"
-    if (Test-Path `$vlcPath) {
-        Start-Process -FilePath `$vlcPath -ArgumentList ('"' + `$cleanUrl + '"') -WindowStyle Normal
-    }
+try {
+    Copy-Item -Path (Join-Path $PSScriptRoot "vlc-wrapper.ps1") -Destination $wrapperPath -Force -ErrorAction Stop
+    Unblock-File -Path $wrapperPath # a downloaded copy is marked as coming from the internet
+} catch {
+    Write-Error "Could not copy vlc-wrapper.ps1 to ${installDir}: $_"
+    exit 1
 }
-"@
-
-Set-Content -Path $wrapperPath -Value $wrapperContent -Encoding UTF8
 Write-Host "    vlc-wrapper.ps1 created successfully." -ForegroundColor Green
 
 # Register vlc:// URL Protocol in HKEY_CLASSES_ROOT
