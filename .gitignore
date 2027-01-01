@@ -24,3 +24,7 @@ $RECYCLE.BIN/
 # Release files written by the release workflow
 dist/
 build_summary.md
+
+# Python bytecode, which scripts leave behind in any project
+__pycache__/
+*.py[cod]
